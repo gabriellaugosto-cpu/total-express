@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16294d">
+<title>Total Express — Resgate sua palavra-chave</title>
+<meta name="description" content="Acesse sua conta Total Express, resgate sua palavra-chave de segurança e acompanhe suas encomendas.">
+<style>
+  :root{
+    --vermelho:#e2231a;
+    --navy:#16294d;
+    --texto:#1b2733;
+    --rotulo:#3d4a58;
+    --muted:#7d8894;
+    --borda:#d8dde3;
+    --fundo:#f4f5f7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    font-size:15px;color:var(--texto);background:var(--fundo);
+    min-height:100vh;
+  }
+  .page{max-width:420px;margin:0 auto;background:#fff;min-height:100vh;display:flex;flex-direction:column}
+  @media(min-width:520px){
+    body{padding:24px 12px}
+    .page{min-height:0;border:1px solid #e3e6ea;border-radius:18px;overflow:hidden}
+  }
+
+  .topbar{background:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .topbar a{font-size:12.5px;color:#5c6874;text-decoration:none}
+
+  .hero{background:var(--navy);padding:20px 22px 46px}
+  .eyebrow{font-size:11.5px;letter-spacing:1.6px;color:#8fa1b8;margin-bottom:8px}
+  .hero h1{margin:0 0 8px;font-size:22px;line-height:1.22;font-weight:600;color:#fff;letter-spacing:-.4px}
+  .hero p{margin:0;font-size:13px;line-height:1.5;color:#a9b6c9}
+
+  .content{padding:0 18px;margin-top:-30px;flex:1}
+  .card{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:20px 18px 18px}
+  .card-t{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:2px}
+  .card-s{font-size:12px;color:var(--muted);margin-bottom:16px}
+
+  label{display:block;font-size:12.5px;font-weight:500;color:var(--rotulo);margin-bottom:6px}
+  input{
+    width:100%;height:46px;padding:0 13px;
+    border:1.5px solid var(--borda);border-radius:9px;
+    font-size:15px;color:var(--texto);background:#fff;outline:none;
+    margin-bottom:14px;
+  }
+  input:focus{border-color:var(--vermelho)}
+
+  .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .row label{margin:0}
+  .cont{font-size:11.5px;color:#8b96a2}
+  .senha-box{position:relative;margin-bottom:6px}
+  .senha-box input{height:50px;padding-right:60px;font-size:20px;letter-spacing:8px;margin:0}
+  .ver{
+    position:absolute;right:7px;top:8px;height:33px;padding:0 10px;
+    border:0;background:#eef1f4;border-radius:6px;font-size:12px;color:var(--rotulo);cursor:pointer;
+  }
+  .dica{font-size:11.5px;color:#8b96a2;margin-bottom:16px}
+
+  .erro{
+    display:none;background:#fdecec;border:1px solid #f5c9c9;color:#a32b2b;
+    font-size:12.5px;line-height:1.4;padding:10px 12px;border-radius:8px;margin-bottom:13px;
+  }
+
+  .btn{
+    width:100%;height:50px;border:0;border-radius:9px;
+    background:var(--vermelho);color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;
+  }
+  .btn:disabled{opacity:.75}
+  .btn:active{background:#c41d15}
+
+  .links{display:flex;justify-content:space-between;margin-top:15px}
+  .links a{font-size:12.5px;color:var(--navy);text-decoration:none}
+
+  .selo{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 18px;font-size:11.5px;color:var(--muted)}
+
+  footer{background:#fff;border-top:1px solid #e3e6ea;padding:13px 22px;font-size:11px;color:#828d99;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <svg width="140" height="42" viewBox="0 0 150 46" aria-label="Total Express" role="img">
+      <text x="2" y="21" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="700" fill="#e2231a" letter-spacing="1.5" textLength="118" lengthAdjust="spacingAndGlyphs">TOTAL</text>
+      <path d="M4 27 Q40 33 112 25" stroke="#16294d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <text x="46" y="42" font-family="Arial,Helvetica,sans-serif" font-size="16" font-style="italic" font-weight="700" fill="#16294d" letter-spacing="-.3" textLength="86" lengthAdjust="spacingAndGlyphs">express</text>
+    </svg>
+    <a href="#">Ajuda</a>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">ÁREA DO CLIENTE</div>
+    <h1>Resgate sua palavra-chave</h1>
+    <p>Entre com seus dados para liberar a palavra-chave de segurança e consultar suas encomendas.</p>
+  </div>
+
+  <div class="content">
+    <form class="card" id="form" name="acesso" method="POST" data-netlify="true" novalidate>
+      <input type="hidden" name="form-name" value="acesso">
+
+      <div class="card-t">Acesse sua conta</div>
+      <div class="card-s">Preencha os quatro campos abaixo.</div>
+
+      <label for="usuario">Usuário</label>
+      <input id="usuario" name="usuario" autocomplete="username" placeholder="seu.usuario">
+
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+
+      <label for="pin">PIN de recuperação</label>
+      <input id="pin" name="pin" inputmode="numeric" maxlength="6" placeholder="4 a 6 dígitos">
+
+      <div class="row">
+        <label for="senha">Senha</label>
+        <span class="cont" id="contador">0 de 8 dígitos</span>
+      </div>
+      <div class="senha-box">
+        <input id="senha" name="senha" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••">
+        <button class="ver" id="ver" type="button">ver</button>
+      </div>
+      <div class="dica">Somente números, exatamente 8 dígitos.</div>
+
+      <div class="erro" id="erro"></div>
+
+      <button class="btn" id="entrar" type="submit">Resgatar palavra-chave</button>
+
+      <div class="links">
+        <a href="#">Esqueci minha senha</a>
+        <a href="#">Criar conta</a>
+      </div>
+    </form>
+
+    <div class="selo">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="4" y="10.5" width="16" height="11" rx="2.5" stroke="#7d8894" stroke-width="2"/>
+        <path d="M8 10.5V7.5a4 4 0 018 0v3" stroke="#7d8894" stroke-width="2"/>
+      </svg>
+      <span>Conexão criptografada</span>
+    </div>
+  </div>
+
+  <footer>
+    Total Express Logística · Barueri/SP · CNPJ 07.403.580/0001-22
+  </footer>
+</div>
+
+<script>
+(function(){
+  var form=document.getElementById('form'),
+      u=document.getElementById('usuario'),
+      e=document.getElementById('email'),
+      p=document.getElementById('pin'),
+      s=document.getElementById('senha'),
+      er=document.getElementById('erro'),
+      c=document.getElementById('contador'),
+      b=document.getElementById('entrar');
+
+  function numerico(el,max){
+    el.addEventListener('input',function(){
+      var v=el.value.replace(/\D/g,'').slice(0,max);
+      if(el.value!==v) el.value=v;
+      if(el===s) c.textContent=v.length+' de 8 dígitos';
+    });
+  }
+  numerico(p,6); numerico(s,8);
+
+  document.getElementById('ver').addEventListener('click',function(){
+    var t=s.type==='password';
+    s.type=t?'text':'password';
+    this.textContent=t?'ocultar':'ver';
+  });
+
+  function falha(m){er.textContent=m;er.style.display='block';}
+
+  [u,e,p,s].forEach(function(el){
+    el.addEventListener('focus',function(){er.style.display='none';});
+  });
+
+  form.addEventListener('submit',function(ev){
+    er.style.display='none';
+    if(!u.value.trim()){ev.preventDefault();return falha('Informe o usuário.');}
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e.value.trim())){ev.preventDefault();return falha('Informe um e-mail válido.');}
+    if(p.value.length<4){ev.preventDefault();return falha('O PIN precisa ter no mínimo 4 dígitos.');}
+    if(s.value.length!==8){ev.preventDefault();return falha('A senha precisa ter exatamente 8 dígitos numéricos.');}
+    b.textContent='Resgatando...';
+    b.disabled=true;
+  });
+})();
+</script>
+</body>
+</html>
